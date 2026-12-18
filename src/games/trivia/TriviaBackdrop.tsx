@@ -26,6 +26,7 @@ export interface TriviaTheme {
 
 const THEMES: Record<string, TriviaTheme> = {
   Christmas: { slug: 'christmas', icon: Gift },
+  'Christmas Special': { slug: 'christmas', icon: Gift },
   Space: { slug: 'space', icon: Rocket },
   Geography: { slug: 'geography', icon: Globe2 },
   Science: { slug: 'science', icon: FlaskConical },
@@ -38,6 +39,10 @@ const THEMES: Record<string, TriviaTheme> = {
   'Arts & culture': { slug: 'arts', icon: Palette },
 }
 const GENERAL: TriviaTheme = { slug: 'general', icon: Sparkles }
+
+export const SPECIAL_CATEGORY = 'Christmas Special'
+/** The host's chosen category for a game, remembered across questions and reloads. */
+export const categoryKey = (code: string) => `friday-games:trivia-category:${code}`
 
 export const themeFor = (category: string | undefined): TriviaTheme => (category && THEMES[category]) || GENERAL
 

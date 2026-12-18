@@ -126,6 +126,7 @@ function HostConsole({ code, api }: { code: string; api: HostApi }) {
         <div>
           {!ended && waiting && (
             <GamePicker
+              code={code}
               busy={busy}
               players={
                 data.board.players.filter((p) => p.role === "player").length

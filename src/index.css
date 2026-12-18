@@ -954,3 +954,16 @@ body.has-trivia-backdrop { background: transparent; }
   .lobby-code span { width: clamp(36px, 12vw, 52px); }
   .waiting-game { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
 }
+
+/* Special Christmas Quiz */
+.special-quiz { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r-card); border: 1px solid rgba(214, 48, 60, 0.5); background: linear-gradient(100deg, rgba(176, 28, 46, 0.22), rgba(22, 96, 60, 0.22)); }
+.special-quiz > svg { color: #ff8a8f; }
+.special-quiz strong { display: block; font-size: 1.125rem; }
+.special-quiz span { color: var(--graphite); }
+.special-quiz.is-on { border-color: var(--highlight); box-shadow: 0 0 0 1px var(--highlight); }
+@media (max-width: 560px) { .special-quiz { grid-template-columns: auto minmax(0, 1fr); } .special-quiz .btn { grid-column: 1 / -1; } }
+.picker-tiles { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.special-tile-art { display: flex !important; align-items: center; justify-content: center; aspect-ratio: 16 / 7; color: #ffd36b; background: radial-gradient(ellipse 70% 80% at 20% 0%, rgba(190, 30, 50, 0.6), transparent 70%), radial-gradient(ellipse 70% 80% at 100% 100%, rgba(25, 110, 66, 0.7), transparent 70%), #120d0b; }
+.picker-tile-special { border-color: rgba(214, 48, 60, 0.5); }
+.trivia-tile-art { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; min-width: 0; overflow: hidden; }
+.picker-tile > .trivia-tile-art { padding: 12px; gap: 8px; }
