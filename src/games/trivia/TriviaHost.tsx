@@ -108,17 +108,21 @@ export function TriviaHost({
   const special = hostView?.categories.find((c) => c.name === SPECIAL_CATEGORY);
   // Every player, in the order they locked in, then those still thinking
   const answered = hostView?.answered ?? [];
+  const picks = [0, 1, 2, 3].map(
+    (i) => answered.filter((a) => a.choice === i).length,
+  );
   const roster = [
     ...answered.map((a) => ({
       name: a.name,
       locked: true,
       seconds: a.seconds,
+      choice: a.choice as number | null,
     })),
     ...state.board.players
       .filter(
         (p) => p.role === "player" && !answered.some((a) => a.name === p.name),
       )
-      .map((p) => ({ name: p.name, locked: false, seconds: 0 })),
+      .map((p) => ({ name: p.name, locked: false, seconds: 0, choice: null })),
   ];
 
   return (
@@ -156,6 +160,11 @@ export function TriviaHost({
                   {LETTERS[i]}
                 </span>
                 <span>{o}</span>
+                {picks[i] > 0 && (
+                  <span className="host-picks">
+                    {picks[i]} {picks[i] === 1 ? "pick" : "picks"}
+                  </span>
+                )}
                 {hostView?.correct === i && (
                   <span className="quiz-tag">
                     <CheckCircle2 size={16} aria-hidden="true" /> Answer
@@ -173,13 +182,31 @@ export function TriviaHost({
             </h3>
             <ul className="lockin-list">
               {roster.map((p) => (
-                <li key={p.name} className={p.locked ? "is-locked" : ""}>
+                <li
+                  key={p.name}
+                  className={`${p.locked ? "is-locked" : ""} ${
+                    p.choice === null || hostView?.correct == null
+                      ? ""
+                      : p.choice === hostView.correct
+                        ? "is-right"
+                        : "is-wrong"
+                  }`}
+                >
                   {p.locked ? (
                     <Lock size={16} aria-hidden="true" />
                   ) : (
                     <Hourglass size={16} aria-hidden="true" />
                   )}
                   <span className="lockin-name">{p.name}</span>
+                  {p.choice !== null && (
+                    <span
+                      className="lockin-choice"
+                      aria-label={`Answered ${LETTERS[p.choice]}: ${trivia.options[p.choice]}`}
+                      title={trivia.options[p.choice]}
+                    >
+                      {LETTERS[p.choice]}
+                    </span>
+                  )}
                   <span className="lockin-state">
                     {p.locked
                       ? `Locked in · ${p.seconds} s`

@@ -815,7 +815,7 @@ main.page { padding-top: 24px; }
 .trivia-host h2 { margin: 0; }
 .trivia-host-q { font-size: 1.5rem; line-height: 1.25; }
 .host-options { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.host-options li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--rule-soft); border-radius: var(--r-control); }
+.host-options li { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--rule-soft); border-radius: var(--r-control); }
 .host-options li.is-answer { border-color: var(--highlight); background: var(--highlight-soft); }
 .host-options .quiz-letter { width: 32px; height: 32px; }
 .host-options .quiz-tag { color: var(--highlight); }
@@ -912,7 +912,7 @@ body.has-trivia-backdrop { background: transparent; }
 .lockins h3 { margin: 0 0 8px; font-size: 1rem; }
 .lockins .count { color: var(--highlight); }
 .lockin-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.lockin-list li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule-soft); border-radius: var(--r-control); color: var(--graphite); }
+.lockin-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid var(--rule-soft); border-radius: var(--r-control); color: var(--graphite); }
 .lockin-list li svg { grid-row: span 2; }
 .lockin-name { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lockin-state { font-size: 0.875rem; }
@@ -967,3 +967,13 @@ body.has-trivia-backdrop { background: transparent; }
 .picker-tile-special { border-color: rgba(214, 48, 60, 0.5); }
 .trivia-tile-art { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; min-width: 0; overflow: hidden; }
 .picker-tile > .trivia-tile-art { padding: 12px; gap: 8px; }
+
+/* Host sees which answer each player locked */
+.lockin-list li .lockin-state { grid-column: 2; }
+.lockin-choice { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-control); font-family: var(--font-display, inherit); font-weight: 700; font-size: 1rem; color: var(--ink); background: rgba(233, 180, 76, 0.18); border: 1px solid rgba(233, 180, 76, 0.5); }
+.lockin-list li.is-right .lockin-choice { background: rgba(74, 160, 110, 0.25); border-color: rgba(110, 200, 140, 0.7); }
+.lockin-list li.is-wrong .lockin-choice { background: rgba(180, 60, 60, 0.2); border-color: rgba(220, 100, 100, 0.6); }
+.host-picks { margin-left: auto; font-size: 0.875rem; color: var(--highlight); white-space: nowrap; }
+.host-options li > span:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+.host-options li .quiz-letter { flex: none; }
+.host-picks { margin-left: 0; }
